@@ -1,5 +1,6 @@
 # ha-tv-guide-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-tv-guide-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-tv-guide-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-tv-guide-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-tv-guide-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-tv-guide-card)](https://github.com/juju35/ha-tv-guide-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-tv-guide-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/images/icon.svg" alt="TV Guide Card" width="120"></p>
 
@@ -65,6 +67,7 @@ The play button works with any [media player](https://www.home-assistant.io/inte
 
 Not supported: [kan_program](https://github.com/eyalcha/kan_program) (Israel) still uses `device_state_attributes`, which Home Assistant no longer exposes, so its sensors carry no start or end time.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -90,6 +93,7 @@ The Marketplace registers the dashboard resource for you.
    - URL: `/local/ha-tv-guide-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
