@@ -380,14 +380,16 @@ class TvGuideCard extends RcCard {
     .box { margin-top: 10px; border-radius: 12px; padding: 10px 12px; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
     .none { font-size: 13px; color: var(--secondary-text-color); }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .gp { all: unset; cursor: pointer; font-size: 12.5px; font-weight: 500; line-height: 18px; padding: 4px 11px; border-radius: 999px;
-          color: var(--primary-text-color); border: 1px solid var(--divider-color, rgba(127,127,127,.25)); }
-    .gp.on { --t: var(--c); color: color-mix(in srgb, var(--t) 60%, var(--primary-text-color, #212121));
-             background: color-mix(in srgb, var(--t) 12%, transparent); border-color: color-mix(in srgb, var(--t) 40%, transparent); }
-    .gp:hover { background: color-mix(in srgb, var(--rc-idle) 10%, transparent); }
+    /* No filled button (ha-* charter): an outline on a see-through face; the chosen genre has an accent outline and
+       text, the hovered one a light accent face. */
+    .gp { all: unset; box-sizing: border-box; cursor: pointer; font-size: 13px; font-weight: 500; line-height: 18px; padding: 4px 11px;
+          border-radius: 18px; background: transparent; color: var(--primary-text-color);
+          border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .gp:hover { background: color-mix(in srgb, var(--c) 8%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+    .gp.on { border-color: color-mix(in srgb, var(--c) 60%, transparent); color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color, #212121)); }
     .gp:focus-visible, .rmain:focus-visible, .play:focus-visible, .pl:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
     .rows { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .row { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 12px;
+    .row { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 10px;
            background: var(--secondary-background-color, rgba(127,127,127,.08)); border: 1px solid transparent; }
     .row.playing { background: color-mix(in srgb, var(--c) 9%, var(--secondary-background-color, transparent));
                    border-color: color-mix(in srgb, var(--c) 55%, transparent); }
@@ -406,16 +408,17 @@ class TvGuideCard extends RcCard {
     .rbar > span { display: block; height: 4px; border-radius: 2px; background: var(--rc-idle); }
     .row.playing .rbar > span { background: var(--c); }
     .row.playing .rbar { background: color-mix(in srgb, var(--c) 20%, transparent); }
-    .play { all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-            color: var(--secondary-text-color); box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.3)); }
+    .play { all: unset; box-sizing: border-box; cursor: pointer; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid;
+            place-items: center; background: transparent; color: var(--primary-text-color);
+            border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
     .play ha-icon { --mdc-icon-size: 18px; }
-    .row.playing .play { color: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
-    .play:hover { background: color-mix(in srgb, var(--rc-idle) 12%, transparent); }
+    .play:hover { background: color-mix(in srgb, var(--c) 8%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+    .row.playing .play { color: var(--c); border-color: color-mix(in srgb, var(--c) 60%, transparent); }
     .foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--secondary-text-color); }
-    .pl { all: unset; cursor: pointer; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; min-width: 0;
-          white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-          color: color-mix(in srgb, var(--c) 60%, var(--primary-text-color, #212121)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
-    ha-card.dk .pl { color: color-mix(in srgb, var(--c) 45%, #fff); }
+    .pl { all: unset; box-sizing: border-box; cursor: pointer; font-size: 13px; font-weight: 500; padding: 4px 11px; border-radius: 18px; min-width: 0;
+          white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: transparent; color: var(--primary-text-color);
+          border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+    .pl:hover { background: color-mix(in srgb, var(--c) 8%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
     @container (max-width: 340px) {
       .logo { width: 36px; height: 36px; font-size: 13px; }
       .rmain { gap: 10px; }

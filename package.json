@@ -1,6 +1,6 @@
 {
   "name": "ha-tv-guide-card",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A Lovelace card for Home Assistant showing tonight's TV programmes from the EPG integrations, with a play button.",
   "repository": {
     "type": "git",

@@ -313,6 +313,59 @@ test("the editor writes only what differs from the defaults", () => {
   assert.deepEqual(json(out), { type: "custom:tv-guide-card", player: "media_player.living_room_tv" });
 });
 
+test("the editor sets its schema and labels again once the language's translations are in", () => {
+  // Until its file has loaded, a language is an empty table reading the English texts (scripts/i18n-split.mjs).
+  const tables = [tv.TV_I18N, tv.RC_I18N];
+  const saved = tables.map((t) => ({ ...t.fr }));
+  for (const t of tables) {
+    for (const k of Object.keys(t.fr)) delete t.fr[k];
+    Object.setPrototypeOf(t.fr, t.en);
+  }
+  try {
+    const ed = new (tv.customElements.get("tv-guide-card-editor"))();
+    const config = { type: "custom:tv-guide-card", language: "fr" };
+    ed.setConfig(config);
+    ed.hass = makeHass();
+    const form = ed.children[0];
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "player" }), tv.TV_I18N.en.ed_player);
+    tables.forEach((t, i) => {
+      Object.assign(t.fr, saved[i]);
+    });
+    // The redraw the translations loader asks for once the file is in: the same config again.
+    ed.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "player" }), saved[0].ed_player);
+    // Nothing new: the form keeps its schema.
+    const again = form.schema;
+    ed.setConfig(config);
+    assert.equal(form.schema, again);
+  } finally {
+    tables.forEach((t, i) => {
+      Object.setPrototypeOf(t.fr, Object.prototype);
+      Object.assign(t.fr, saved[i]);
+    });
+  }
+});
+
+test("charter: no filled button, channel rows with a 10 px radius", async () => {
+  const card = await make("tv-guide-card", ALL);
+  const css = card.shadowRoot.innerHTML;
+  const rule = (sel) => css.match(new RegExp(`(?:^|[}\\s])${sel.replace(/[.()]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
+  for (const sel of [".gp", ".play", ".pl"]) {
+    assert.match(rule(sel), /background: transparent/, sel);
+    assert.match(rule(sel), /border: 1px solid color-mix\(in srgb, var\(--primary-text-color, #212121\) 18%, transparent\)/, sel);
+  }
+  for (const sel of [".gp.on", ".row.playing .play"]) {
+    assert.ok(rule(sel), sel);
+    assert.doesNotMatch(rule(sel), /background/, sel);
+  }
+  assert.match(rule(".gp"), /border-radius: 18px/);
+  assert.match(rule(".pl"), /border-radius: 18px/);
+  assert.match(rule(".row"), /border-radius: 10px/);
+});
+
 test("the minute timer draws the card again", async () => {
   const card = await make("tv-guide-card", ALL);
   card.connectedCallback();
