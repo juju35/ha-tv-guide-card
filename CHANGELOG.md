@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-10
+
+### Fixes
+- **The cards no longer stay in English on the first opening of the app**: only English ships in the bundle, every other language is fetched when a card first needs it, and the cards are redrawn once it is in. That redraw only reached the cards attached to the page, while Home Assistant builds a view's cards and gives them their state before attaching them (one by one in the masonry view, and a cached view keeps them detached): a card drawn in English meanwhile kept English until the page was reloaded. Every card and visual editor configured so far is now redrawn, attached or not; the visual editor sets its fields and lists again once the translations are in; the language picked in Home Assistant's profile is fetched at start-up even when the page does not show it yet; and a language file that fails to load (a cold start, a network hiccup) is fetched again a few times, with a growing delay.
+- **Outline buttons, as on the other ha-* cards**: the genre filters, the play buttons and the player button have a thin outline on a see-through face (no filled face any more); the chosen genre and the channel playing have an accent outline, the hovered button a light accent face. The genre filters and the player button use the 13 px text of the other cards' buttons and keep their height; the channel rows have the 10 px radius of the tiles.
+
 ## 1.0.1 - 2026-12-10
 
 ### Fixes
