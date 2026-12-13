@@ -286,6 +286,24 @@ test("mini card: the programme to watch, when it ends, the channel and the times
   assert.match(card.shadowRoot.innerHTML, /class="rows"/);
 });
 
+test("mini card: illustration false is plain collapsed and zoomed, true or omitted keeps the banner", async () => {
+  for (const extra of [{}, { illustration: true }]) {
+    const c = await make("tv-guide-mini-card", { ...ALL, ...extra });
+    assert.match(c.shadowRoot.innerHTML, /class="banner/, JSON.stringify(extra));
+  }
+  const card = await make("tv-guide-mini-card", { ...ALL, ...{ illustration: false } });
+  const html = card.shadowRoot.innerHTML;
+  assert.doesNotMatch(html, /class="banner/, "no banner collapsed");
+  assert.match(html, /<div class="mini">/);
+  assert.match(html, /<div class="title">The Evening Travellers<\/div>/, "the banner's title");
+  assert.match(html, /<span class="st" title="Ends 11:05 PM">/);
+  card._zoomed = true;
+  card._sig = null;
+  card._render();
+  assert.doesNotMatch(card.shadowRoot.innerHTML, /class="banner/, "no banner zoomed");
+  assert.match(card.shadowRoot.innerHTML, /class="rows"/);
+});
+
 test("other languages: French texts and times", async () => {
   const card = await make("tv-guide-card", { ...ALL, language: "fr" });
   const html = card.shadowRoot.innerHTML;
