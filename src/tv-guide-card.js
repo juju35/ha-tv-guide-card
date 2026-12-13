@@ -524,7 +524,17 @@ rcRegister(TvGuideCard, TvGuideCardEditor, "TV Guide Card", "Tonight's programme
 // ── Mini card ────────────────────────────────────────────────────────────────
 // The programme to watch on two lines: its title and status, the channel and the times, and a small television at
 // the right of the banner; the zoom button opens the full card in place.
-class TvGuideMiniCard extends rcMini(TvGuideCard, "tv-guide-mini-card", "") {
+class TvGuideMiniCard extends rcMini(
+  TvGuideCard,
+  "tv-guide-mini-card",
+  `
+    /* illustration: false — the line under the title, written like a chip of the plain mini card. */
+    .mini .evt { all: unset; display: block; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 0 5px 0 4px; font-size: 12px; font-weight: 500;
+                 line-height: 24px; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini .evt[data-id] { cursor: pointer; }
+    .mini .evt:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 4px; }
+  `,
+) {
   getCardSize() {
     return this._zoomed ? super.getCardSize() : 1;
   }
@@ -539,11 +549,24 @@ class TvGuideMiniCard extends rcMini(TvGuideCard, "tv-guide-mini-card", "") {
     const id = r?.ch.ids[0];
     const line = `<button class="subt evt"${id ? ` data-id="${rcEsc(id)}"` : ""} title="${rcEsc(text)}">${rcEsc(text)}</button>`;
     const c = this._config;
-    const scene = tvSmall({ night, state: m.state, animate: this._animate() });
-    this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
+    // `illustration: false`: the plain mini card, like the full card's plain header.
+    const banner = c.illustration !== false;
+    if (banner) {
+      const scene = tvSmall({ night, state: m.state, animate: this._animate() });
+      this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
       <ha-card class="lvl-${m.state} st-${m.state} bn${dark ? " dk" : ""}">${this._banner({ ...m, name: r ? r.prog.title : m.name }, line, scene, status)}</ha-card>`;
+    } else
+      this._paintMini({
+        level: m.state,
+        icon: m.state === "live" ? "mdi:television-play" : "mdi:television-classic",
+        status,
+        chips: line,
+        cls: ` st-${m.state}${dark ? " dk" : ""}`,
+        bindChips: false,
+        title: r ? r.prog.title : m.name,
+      });
     const root = this.shadowRoot;
-    if (c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
+    if (banner && c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
     for (const el of root.querySelectorAll(".evt[data-id]")) el.addEventListener("click", () => rcMoreInfo(this, el.dataset.id));
     this._fitPill();
   }
