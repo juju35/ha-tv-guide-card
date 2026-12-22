@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn, day and night: a living room with its window, a sofa, a plant and the television on its stand.
+- The screen follows the programmes as before: a changing picture while on air, the time of the first programme before the evening, off with nothing to show. The mini card shows the whole room too.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.0.3 - 2026-12-13
 
 ### Fixes
