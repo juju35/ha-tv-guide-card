@@ -11,47 +11,45 @@ const TV_REFRESH = 15 * 60 * 1000;
 const TV_TICK = 60 * 1000;
 
 // ── Banner ───────────────────────────────────────────────────────────────────
-// The illustrated header's scene: 200 × 80, drawn to the banner's right edge. A sofa and a television on its stand;
-// on air, a picture changes on the screen and its light falls on the floor; before the evening, the time shows on the
-// screen; with nothing to show, the screen is off. By night (the dark theme), a darker room.
+// The illustrated header's scene: the living room, 230 × 80 (x 200 to 430), drawn from the banner's right edge and fading
+// in after the text: the window, the sofa, a plant and the television on its stand. On air, a picture changes on the
+// screen, live, and its light falls on the room; before the evening, the time shows on the screen; with nothing to show,
+// the screen is off. By night (the dark theme), a darker room and the moon in the window. No ids, so that two cards on a
+// page never share one.
 const tvScene = ({ night, state, animate, time }) => {
-  const body = night ? "#141022" : "#2a2340";
-  const frame = `<rect x="88" y="8" width="104" height="60" rx="5" fill="${body}"/><rect x="132" y="68" width="16" height="4" fill="${body}"/>
-    <rect x="112" y="72" width="56" height="4" rx="2" fill="${body}"/>`;
-  const sofa = `<g fill="${night ? "#3b3157" : "#cbbcee"}"><rect x="4" y="46" width="70" height="20" rx="8"/><rect x="0" y="54" width="14" height="20" rx="6"/>
-    <rect x="64" y="54" width="14" height="20" rx="6"/><rect x="10" y="60" width="58" height="14" rx="4"/></g>
-    <rect x="18" y="40" width="20" height="14" rx="5" fill="${night ? "#6b5aa0" : "#a991e6"}"/>`;
-  const fade = (values, delay = 0) =>
-    animate ? `<animate attributeName="opacity" values="${values}" dur="${TV_LOOP}s" begin="${delay}s" repeatCount="indefinite"/>` : "";
+  const k = (day, dark) => (night ? dark : day);
+  const fade = (values) => (animate ? `<animate attributeName="opacity" values="${values}" dur="${TV_LOOP}s" repeatCount="indefinite"/>` : "");
+  // A picture on the screen: the sky, the sun and the hills.
+  const shot = (sky, sun, cx, hills, d, op, values) =>
+    `<g opacity="${op}"><rect x="338" y="18" width="74" height="40.5" rx="1" fill="${sky}"/><circle cx="${cx}" cy="35" r="8" fill="${sun}"/><path d="${d}" fill="${hills}"/>${fade(values)}</g>`;
+  const room = `<rect x="229.5" y="15.5" width="35" height="37" rx="1.5" fill="${k("#fff", "#8b95a6")}"/><rect x="232" y="18" width="30" height="32" fill="${k("#b7dff8", "#1f3255")}"/><svg x="232" y="18" width="30" height="32" viewBox="232 18 30 32">${night ? `<circle cx="253" cy="26.96" r="9.6" fill="${k("#ffdf70", "#dfe8ff")}" opacity="${k("0.26", "0.14")}"/><circle cx="253" cy="26.96" r="3.2" fill="#f1ecd2"/><g fill="#d6cfae" opacity=".8"><circle cx="251" cy="25.46" r="0.77"/><circle cx="255.2" cy="28.36" r="0.96"/><circle cx="252.4" cy="30.36" r="0.48"/></g>` : `<circle cx="253.6" cy="27.6" r="10.8" fill="${k("#ffdf70", "#dfe8ff")}" opacity="${k("0.26", "0.14")}"/><circle cx="253.6" cy="27.6" r="3.6" fill="#ffb400"/>`}<g transform="translate(241 31.44) scale(0.32)"><g fill="${k("#e7f0f9", "#485c7e")}"><circle cx="-17" cy="0" r="7.5"/><circle cx="-8" cy="-7" r="9.5"/><circle cx="5" cy="-10" r="12"/><circle cx="17" cy="-3" r="9"/><circle cx="25" cy="2" r="5.6"/><rect x="-25" y="-2" width="56" height="9.6" rx="4.8"/></g><path d="M-15 -6a9 9 0 0 1 9 -7M-1 -17a11 11 0 0 1 9 -2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="${k("1", "0.22")}"/><path d="M-7 3a7 7 0 0 1 9 -5M9 4a8 8 0 0 1 9 -6" stroke="${k("#b7cfe6", "#2c3c5b")}" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".75"/></g><path d="M232 44.24q9 -5.76 18 -1.6t15 0V50H232Z" fill="${k("#8ccb6d", "#1f4a3a")}"/></svg><path d="M247 18V50M232 34H262" stroke="${k("#fff", "#8b95a6")}" stroke-width="1.7"/><rect x="227.5" y="52" width="39" height="2.4" rx="1" fill="${k("#e6e9ee", "#717b8c")}"/><rect x="223" y="12" width="48" height="1.8" rx=".9" fill="${k("#9a7650", "#6b5a48")}"/><path d="M225 13.5h10q-1 19.2 -5 41h-5Z" fill="${k("#b9a2ea", "#57488a")}"/><path d="M228 14v40M231 14q0 16 -2 39" stroke="#000" stroke-width=".7" opacity=".14" fill="none"/><path d="M269 13.5h-10q1 19.2 5 41h5Z" fill="${k("#b9a2ea", "#57488a")}"/><path d="M266 14v40M263 14q0 16 2 39" stroke="#000" stroke-width=".7" opacity=".14" fill="none"/>${state === "none" ? "" : `<ellipse cx="376" cy="38" rx="62" ry="40" fill="#8f7bff" opacity="${k("0.12", "0.2")}"/>`}<g transform="translate(248 81) scale(0.82)"><ellipse cx="35" cy="0" rx="38" ry="2" fill="#000" opacity=".16"/><path d="M8 -4v4M62 -4v4" stroke="${k("#7a5438", "#3c2b20")}" stroke-width="2.6" stroke-linecap="round"/><path d="M8 -28Q8 -33 13 -33H57Q62 -33 62 -28V-10H8Z" fill="${k("#9277da", "#5d4d93")}"/><path d="M35 -32V-15" stroke="${k("#5e45a8", "#352b5a")}" stroke-width="1"/><rect x="8" y="-17" width="54" height="10" rx="2.5" fill="${k("#a58be8", "#6d5aa8")}"/><path d="M35 -17v10M10 -7.5H60" stroke="${k("#5e45a8", "#352b5a")}" stroke-width="1"/><path d="M0 -18Q0 -23 5 -23Q10 -23 10 -18V-4H2Q0 -4 0 -6ZM60 -18Q60 -23 65 -23Q70 -23 70 -18V-6Q70 -4 68 -4H60Z" fill="${k("#9277da", "#5d4d93")}" stroke="${k("#5e45a8", "#352b5a")}" stroke-width=".7"/><rect x="13" y="-28" width="13" height="12" rx="2.5" fill="#ffd166" transform="rotate(-8 19 -22)" opacity="${k("1", "0.75")}"/></g><g transform="translate(316 80) scale(0.95)"><path d="M0 -10Q-9 -16 -10 -27Q-1 -22 0 -10M0 -10Q9 -15 11 -25Q2 -21 0 -10M0 -10Q-3 -22 1 -33Q5 -22 0 -10M0 -10Q-10 -10 -14 -17Q-5 -18 0 -10M0 -10Q9 -9 14 -15Q6 -17 0 -10" fill="${k("#4aa564", "#2f7a4e")}"/><path d="M0 -10Q-5 -18 -9 -25M0 -10Q5 -17 10 -24M0 -10Q0 -22 1 -31" stroke="${k("#2f8048", "#235e3b")}" stroke-width=".8" fill="none"/><path d="M-7 -11H7L5 0H-5Z" fill="${k("#d0744a", "#8a4a2c")}"/><rect x="-8" y="-13" width="16" height="3.2" rx="1" fill="${k("#e08a5e", "#9b5635")}"/></g><rect x="336" y="16" width="78" height="45" rx="2.5" fill="#14121f"/>`;
   let screen;
   if (state === "live") {
-    const scene = (sky, hill, sun, op, values) =>
-      `<g opacity="${op}"><rect x="92" y="12" width="96" height="52" fill="${sky}"/><circle cx="120" cy="30" r="8" fill="${sun}"/>
-        <path d="M92 64l26-20 18 12 14-10 38 18z" fill="${hill}"/>${fade(values)}</g>`;
-    screen = `${scene("#7c4ddb", "#b49af0", "#c9b5f5", 1, "1;1;0;0;1")}${scene("#1c7ed6", "#74c0fc", "#ffe066", 0, "0;0;1;1;0")}
-      <rect x="92" y="12" width="96" height="52" fill="#fff" opacity=".06"/>`;
+    screen = `${shot("#e0826b", "#ffe6a8", 388, "#3a2358", "M338 58.5V46.4l18.5 -14.2l14.8 10.1l14.8 -8.1l25.9 14.2V58.5Z", 1, "1;1;0;0;1")}${shot("#2f8fe0", "#ffe066", 360, "#5fae4f", "M338 58.5V50l16 -8l18 7l20 -13l20 11V58.5Z", 0, "0;0;1;1;0")}
+      <rect x="341" y="20.5" width="17" height="7" fill="#e5383b" rx="2"/><text x="349.5" y="25.8" text-anchor="middle" font-size="5.5" font-weight="700" fill="#fff">LIVE</text><rect x="341" y="53" width="68" height="2" fill="#fff" rx="1" opacity=".4"/><rect x="341" y="53" width="30" height="2" fill="#ffc531" rx="1"/><ellipse cx="376" cy="78" rx="56" ry="8" fill="#ff9d5c" opacity=".17">${fade(".17;.17;.07;.07;.17")}</ellipse>`;
   } else if (state === "later") {
-    screen = `<rect x="92" y="12" width="96" height="52" fill="${night ? "#1b1f3a" : "#3b3a6b"}"/>
-      <text x="140" y="44" text-anchor="middle" font-family="Roboto,sans-serif" font-size="15" font-weight="700" fill="#d0bfff">${rcEsc(time)}</text>`;
+    screen = `<rect x="338" y="18" width="74" height="40.5" rx="1" fill="#2c2a55"/><circle cx="358" cy="30" r="1" fill="#fff"/><circle cx="398" cy="25" r=".8" fill="#fff"/><circle cx="388" cy="34" r=".7" fill="#fff"/><path d="M338 58.5L356 47L370 54L386 44L412 58.5Z" fill="#463f86"/><text x="375" y="42.5" text-anchor="middle" font-family="Roboto,sans-serif" font-size="13" font-weight="700" fill="#e4dbff">${rcEsc(time)}</text><path d="M378.9 18h12.48L368.76 58.5h-12.48Z" fill="#fff" opacity=".06"/>`;
   } else {
-    screen = `<rect x="92" y="12" width="96" height="52" fill="${night ? "#0b0a12" : "#1d1a2b"}"/><path d="M150 12h14l-34 52h-14z" fill="#fff" opacity=".05"/>`;
+    screen = `<rect x="338" y="18" width="74" height="40.5" fill="#0d1016" rx="1"/><path d="M338 18h33.3l-14.8 40.5h-18.5Z" fill="#fff" opacity=".05"/><circle cx="408" cy="55.5" r="0.9" fill="#e5383b"/>`;
   }
-  const glow =
-    state === "live"
-      ? `<path d="M96 76h88l14 4h-116z" fill="#b197fc" opacity="${night ? ".45" : ".25"}">${fade(night ? ".45;.25;.45" : ".25;.12;.25")}</path>`
-      : "";
-  return `${sofa}${glow}${frame}${screen}`;
+  return `${room}<path d="M362 61h26l2 4h-30Z" fill="#2a2740"/><rect x="330" y="65" width="90" height="12" rx="1.5" fill="${k("#a87447", "#5b4130")}"/><path d="M360 65v12M390 65v12" stroke="#000" opacity=".2"/><rect x="365" y="68" width="20" height="5" rx="1" fill="#1a1828"/><circle cx="381" cy="70.5" r=".8" fill="#4ade80"/><path d="M336 77v3M414 77v3" stroke="#3c2b20" stroke-width="2"/>${screen}`;
 };
 
-// The mini card's television: a small screen at the right of the banner, in the same state as the full card's.
-const tvSmall = ({ night, state, animate }) => {
-  const body = night ? "#141022" : "#2a2340";
-  const live = state === "live";
-  const color = live ? "#7c4ddb" : state === "later" ? (night ? "#1b1f3a" : "#3b3a6b") : night ? "#0b0a12" : "#1d1a2b";
-  const pulse = live && animate ? `<animate attributeName="fill" values="#7c4ddb;#1c7ed6;#7c4ddb" dur="${TV_LOOP}s" repeatCount="indefinite"/>` : "";
-  return `<g transform="translate(130 14)"><rect width="56" height="38" rx="4" fill="${body}"/><rect x="4" y="4" width="48" height="30" fill="${color}">${pulse}</rect>
-    ${live ? '<path d="M4 34l14-11 9 6 8-6 17 11z" fill="#d0bfff" opacity=".7"/>' : ""}
-    <rect x="22" y="38" width="12" height="4" fill="${body}"/><rect x="14" y="42" width="28" height="3" rx="1.5" fill="${body}"/></g>`;
+// The picture fades in right of the header's text, whatever its length and the card's width: --sf0 and --sf1 are where
+// the fade starts and ends in the picture. `limit`: the share of the picture the text may cover at most.
+const fitScene = (root, text, limit) => {
+  const banner = root?.querySelector?.(".banner");
+  const box = banner?.querySelector?.(".room")?.getBoundingClientRect?.();
+  if (!box?.width || !banner.style?.setProperty) return;
+  let end = 0;
+  for (const n of banner.querySelectorAll(text)) {
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    end = Math.max(end, Math.min(n.getBoundingClientRect().right, range.getBoundingClientRect().right));
+  }
+  const from = Math.round(Math.min(Math.max(end - box.left - 4, 0), box.width * limit));
+  banner.style.setProperty("--sf0", `${from}px`);
+  banner.style.setProperty("--sf1", `${from + Math.round(box.width * 0.15)}px`);
 };
 
 // The status pill's place, decided by measurement after each render and each new width (the same rule on every
@@ -235,7 +233,7 @@ class TvGuideCard extends RcCard {
   }
 
   // The illustrated header: the badge, the title, `sub` and the pill on the left, the living room at the right, a
-  // 10 px floor strip edge to edge. `scene`: the room's drawing (the mini card draws its small television there).
+  // 10 px floor strip edge to edge. `scene`: the room's drawing.
   _banner(m, sub, scene, pill = "") {
     const c = this._config;
     const nav = c.navigation_path;
@@ -247,7 +245,7 @@ class TvGuideCard extends RcCard {
           <div class="badge"><ha-icon icon="${m.state === "live" ? "mdi:television-play" : "mdi:television-classic"}"></ha-icon></div>
           <div class="tt"><div class="trow"><div class="title">${rcEsc(m.name)}</div>${chip}</div>${sub}</div>
         </div>
-        <svg class="room" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${scene}</svg>
+        <svg class="room" viewBox="200 0 230 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${scene}</svg>
         <div class="ground"></div>
       </div>`;
   }
@@ -258,6 +256,7 @@ class TvGuideCard extends RcCard {
       const banner = row.closest(".banner");
       tvPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
     }
+    fitScene(this.shadowRoot, ".head :is(.title, .subt, .bpill, .evt)", 0.55);
   }
 
   _sub(m) {
@@ -427,9 +426,9 @@ class TvGuideCard extends RcCard {
     /* Illustrated header (banner): 90 px, edge to edge, the title on a lilac living-room wall, the sofa and the
        television at the right, a 10 px carpet strip at the bottom. The badge's icon is in the status colour. */
     .banner { position: relative; display: flex; height: 90px; margin: -12px -12px 0; overflow: hidden;
-              background: linear-gradient(180deg, #f3effc 0%, #e6ddf9 100%);
+              background: linear-gradient(#fff, #fff) 0 calc(100% - 10px) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 8px, transparent 8px 16px), linear-gradient(#efe8fc, #ddd0f5);
               --bt: #1c1533; --bs: #4a3f6b; --ic: color-mix(in srgb, var(--c) 85%, #10283f); --sw: min(200px, 56%); }
-    .banner.night { background: linear-gradient(180deg, #1b1630 0%, #251d40 100%); --bt: #fff; --bs: rgba(255,255,255,.78); --ic: color-mix(in srgb, var(--c) 60%, #fff); }
+    .banner.night { background: linear-gradient(#4a4270, #4a4270) 0 calc(100% - 10px) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 8px, transparent 8px 16px), linear-gradient(#2a2445, #383057); --bt: #fff; --bs: rgba(255,255,255,.78); --ic: color-mix(in srgb, var(--c) 60%, #fff); }
     .st-none .banner { --ic: #6b7680; }
     .st-none .banner.night { --ic: #a7b0b8; }
     .banner .head { position: relative; z-index: 1; flex: 1; min-width: 0; height: 80px; box-sizing: border-box;
@@ -439,9 +438,11 @@ class TvGuideCard extends RcCard {
     .banner.night .badge { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
     .banner .title { color: var(--bt); }
     .banner .subt { color: var(--bs); font-size: 13px; }
-    .banner .room { position: absolute; right: 0; bottom: 10px; width: var(--sw); height: calc(80px * var(--sk, 1)); }
-    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: repeating-linear-gradient(90deg, #c4b5ea 0 22px, #d2c6f0 22px 44px); }
-    .banner.night .ground { background: repeating-linear-gradient(90deg, #352c54 0 22px, #3f355f 22px 44px); }
+    /* --sw is the width the text leaves the picture, which fades in after it; --sk its scale. */
+    .banner .room { position: absolute; right: 0; bottom: 10px; width: calc(230px * var(--sk, 1)); height: calc(80px * var(--sk, 1)); overflow: hidden;
+                    -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px), #000 calc(100% - var(--sf2, 0px)), transparent); }
+    .banner .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(#b98a5c, #b98a5c) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #dcb077 0 40px, #c79a5f 40px 41px); }
+    .banner.night .ground { background: linear-gradient(#6b5335, #6b5335) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, #5b4630 0 40px, #4a3825 40px 41px); }
     /* The mini card's expand / collapse button: 24 px, frosted, 5 px from the banner's top right corner. */
     .banner .zoom { position: absolute; z-index: 2; top: 5px; right: 5px; width: 24px; height: 24px; margin: 0; color: #3c3360;
                     background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); backdrop-filter: blur(4px); }
@@ -481,12 +482,12 @@ class TvGuideCard extends RcCard {
     /* The mini card: the banner alone. */
     ha-card.bn { padding: 0; }
     ha-card.bn > .banner { margin: 0; --sw: 72px; }
-    /* Narrower cards: the living room is drawn smaller (75 %, 62 %, then 50 % of its height, its left part cropped). */
-    @container (max-width: 420px) { .banner { --sw: 150px; --sk: .75; } }
-    @container (max-width: 340px) { .banner { --sw: 112px; --sk: .62; } }
-    @container (max-width: 260px) { .banner { --sw: 70px; --sk: .5; } }
-    /* The mini card's television stays whole: it is drawn at the right, clear of the zoom button. */
-    ha-card.bn > .banner .room { right: 34px; }
+    /* Narrower cards: the living room is drawn smaller (75 %, then 55 % of its height). */
+    @container (max-width: 420px) { .banner { --sw: 150px; } }
+    @container (max-width: 340px) { .banner { --sw: 112px; --sk: .75; } }
+    @container (max-width: 260px) { .banner { --sw: 70px; --sk: .55; } }
+    /* The mini card's room steps left of the zoom button. */
+    ha-card.bn > .banner .room { right: 26px; --sf2: 14px; }
     @container (max-width: 340px) { ha-card.bn > .banner .room { display: none; } ha-card.bn > .banner .head { padding-right: 34px; } }
     /* The mini card's second line: the channel and the times, plain text cut with an ellipsis. */
     .banner .evt { all: unset; display: block; min-width: 0; color: var(--bs); font-size: 13px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -552,7 +553,7 @@ class TvGuideMiniCard extends rcMini(
     // `illustration: false`: the plain mini card, like the full card's plain header.
     const banner = c.illustration !== false;
     if (banner) {
-      const scene = tvSmall({ night, state: m.state, animate: this._animate() });
+      const scene = tvScene({ night, state: m.state, animate: this._animate(), time: m.start ? this._time(m.start) : "" });
       this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
       <ha-card class="lvl-${m.state} st-${m.state} bn${dark ? " dk" : ""}">${this._banner({ ...m, name: r ? r.prog.title : m.name }, line, scene, status)}</ha-card>`;
     } else
