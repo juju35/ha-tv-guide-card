@@ -9,4 +9,8 @@ import "./tvguide.js";
 import "./helpers.js";
 import "./base-card.js";
 import "./mini-cards.js";
+import "./scene-kit.js";
+import "./scene-furniture.js";
+import "./scene-tv.js";
+import "./scene-banner.js";
 import "./common-styles.js";

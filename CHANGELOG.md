@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 - 2026-12-24
+
+### Features
+
+- The header puts the television first: twice as large, with what is on, a "LIVE" label and its progress, or the time of the
+  evening's first programme, in front of a quiet living room.
+
+### Fixes
+
+- Mini card: a long programme line stops before the television instead of running over it.
+- The picture fades where the text begins, so that a long title or status stays readable over it.
+
 ## 1.1.0 - 2026-12-22
 
 ### Features
