@@ -83,7 +83,7 @@ export const sheenSvg = (x, y, w, h, rx = 0, a = 0.3, b = 0.16) => {
 
 // Wall and floor, by day and by night.
 export const WALLS = {
-  main: ["#ece6fb", "#262040", "#c08a5b", "#59402c"],
+  main: ["#f6ecdf", "#2a2521", "#c08a5b", "#59402c"],
 };
 
 // The wall of any width: the scene stands on its right edge (x 456), its texture repeats to the left.

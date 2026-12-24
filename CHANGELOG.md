@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2026-12-24
+
+### Features
+
+- The header shows the living room of the other ha-* cards behind the television, with its wall and its floor.
+
 ## 1.2.0 - 2026-12-24
 
 ### Features
