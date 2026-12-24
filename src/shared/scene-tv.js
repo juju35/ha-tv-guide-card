@@ -13,7 +13,7 @@ export const tvScene = (k, { state, time, loop }) => {
   const live = state === "live";
   const later = state === "later";
   const fade = (values) => (loop ? `<animate attributeName="opacity" values="${values}" dur="${loop}s" repeatCount="indefinite"/>` : "");
-  const room = decorSvg(k, "living", -4) + rectSvg(284, 74, 140, 6, k.t2, 2);
+  const room = decorSvg(k, "living") + rectSvg(284, 74, 140, 6, k.t2, 2);
   const frame = rectSvg(286, 2, 132, 70, k("#1b222c", "#0a0e14"), 4);
   const foot = sheenSvg(286, 2, 132, 70, 4, 0.1, 0.12) + rectSvg(340, 72, 24, 3, k("#39424e", "#8a93a3")) + dotSvg(410, 69.4, 1.2, live || later ? "#2e9e44" : "#e53935") +
     plantSvg(k, 436);
