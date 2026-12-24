@@ -43,7 +43,7 @@ A Lovelace card for **tonight's TV**: the programme of each of your channels at 
 - **Genre filters**: movie, series, sport, kids, news, documentary, show — from the guide's category, else found in the title and description in the card's 22 languages
 - **Play button** (optional): plays the channel's stream on a media player, selects a source, or runs a script or any action — the channel being watched is highlighted
 - **Several EPG sources**, even mixed in one card: XMLTV EPG, Programme TNT FR, EPG (open-epg.com), any calendar, and sensors written by hand
-- **Illustrated header**: a living room — a window, a sofa, a plant — whose television shows a changing picture while on air (its light falls on the floor), the time of the evening's first programme before it, a dark screen with nothing on; the dark theme brings the night
+- **Illustrated header**: a large television in a quiet living room, showing a changing picture while on air (its light on the wall), the time of the evening's first programme before it, a dark screen with nothing on; the dark theme brings the night
 - **Mini card**: two lines — the programme to watch with when it ends, then the channel and the times — and a small television; its zoom button opens the full card in place
 - **Tap a row** to open its EPG entity's details, and the player's name to open the player
 - Visual editor for both cards, light and dark themes, 22 languages, no external dependency
@@ -165,7 +165,7 @@ channels:
 | <img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/screenshots/tv-series.png" alt="Series only" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/screenshots/tv-narrow.png" alt="Narrow" width="300"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/screenshots/tv-series-dark.png" alt="Series only, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/screenshots/tv-narrow-dark.png" alt="Narrow, dark" width="300"> |
 
-**Television animation**: while on air, a picture changes on the screen and its light breathes on the floor (still with `animations: false`, or when the system asks for reduced motion).
+**Television animation**: while on air, a picture changes on the screen and its light shows on the wall (still with `animations: false`, or when the system asks for reduced motion).
 
 | Light | Dark |
 |---|---|
