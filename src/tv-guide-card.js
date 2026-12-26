@@ -515,8 +515,7 @@ class TvGuideMiniCard extends rcMini(
     const banner = c.illustration !== false;
     if (banner) {
       const scene = this._scene(m, night);
-      this.shadowRoot.innerHTML = `<style>${RC_BASE_STYLES}${this.constructor.styles}</style>
-      <ha-card class="lvl-${m.state} st-${m.state} bn${dark ? " dk" : ""}">${this._banner({ ...m, name: r ? r.prog.title : m.name }, line, scene, status)}</ha-card>`;
+      this._fill(`lvl-${m.state} st-${m.state} bn${dark ? " dk" : ""}`, this._banner({ ...m, name: r ? r.prog.title : m.name }, line, scene, status));
     } else
       this._paintMini({
         level: m.state,
