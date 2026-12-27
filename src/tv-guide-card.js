@@ -307,14 +307,14 @@ class TvGuideCard extends RcCard {
   }
 
   _bindAfter(root) {
-    for (const b of root.querySelectorAll(".rmain[data-id], .pl[data-id]") || []) b.addEventListener("click", () => rcMoreInfo(this, b.dataset.id));
+    for (const b of root.querySelectorAll(".rmain[data-id], .pl[data-id]") || []) rcOn(b, "click", () => rcMoreInfo(this, b.dataset.id));
     for (const b of root.querySelectorAll(".play[data-play]") || [])
-      b.addEventListener("click", (ev) => {
+      rcOn(b, "click", (ev) => {
         ev.stopPropagation();
         this._play(this._items.rows.find((r) => r.ch.key === b.dataset.play)?.ch);
       });
     for (const b of root.querySelectorAll(".gp") || [])
-      b.addEventListener("click", () => {
+      rcOn(b, "click", () => {
         this._genre = b.dataset.genre || null;
         this._sig = null;
         this._render();
@@ -539,7 +539,7 @@ class TvGuideMiniCard extends rcMini(
       });
     const root = this.shadowRoot;
     if (banner && c.navigation_path) rcBindNav(root.querySelector(".head"), c.navigation_path);
-    for (const el of root.querySelectorAll(".evt[data-id]")) el.addEventListener("click", () => rcMoreInfo(this, el.dataset.id));
+    for (const el of root.querySelectorAll(".evt[data-id]")) rcOn(el, "click", () => rcMoreInfo(this, el.dataset.id));
     this._fitPill();
   }
 }
