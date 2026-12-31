@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/images/icon.svg" alt="TV Guide Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-tv-guide-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 <p align="center">
   <a href="https://github.com/shadow578/homeassistant_xmltv-epg"><img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/images/xmltv_epg.svg" alt="XMLTV EPG" height="36"></a>&nbsp;&nbsp;
   <a href="https://github.com/cyclope205/programme-tnt-fr"><img src="https://raw.githubusercontent.com/juju35/ha-tv-guide-card/main/images/programme_tnt_fr.png" alt="Programme TNT FR" height="36"></a>&nbsp;&nbsp;
